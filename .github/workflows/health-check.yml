@@ -38,7 +38,7 @@ jobs:
           for needle in \
             "calendar.google.com/calendar/appointments" \
             "bryan@bryanesguerra.com" \
-            "Book a 1:1 strategy hour"
+            "Book a free 30-minute call"
           do
             grep -qF "$needle" page.html || { echo "::error::missing from the page: $needle"; fail=1; }
           done
