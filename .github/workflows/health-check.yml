@@ -13,6 +13,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - name: Give a new publish time to go live
+        if: github.event_name == 'push'
+        run: sleep 90
+
       - name: The site answers over HTTPS
         run: |
           code=$(curl -sS -o page.html -w '%{http_code}' --max-time 30 https://bryanesguerra.com/)
