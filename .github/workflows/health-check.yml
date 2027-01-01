@@ -48,11 +48,11 @@ jobs:
           done
           exit $fail
 
-      - name: The page did not fall back to its no-JavaScript version by mistake
+      - name: The page content and its stylesheet are in place
         run: |
-          # The static fallback is meant to be replaced on every normal load. If the
-          # data block ever breaks, this string is all a visitor would be left with.
-          grep -qF '"cta1"' page.html || { echo "::error::the data block is missing or malformed"; exit 1; }
+          grep -qF 'id="results"' page.html || { echo "::error::the homepage content is missing"; exit 1; }
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://bryanesguerra.com/site.css)
+          test "$code" = "200" || { echo "::error::site.css returned $code"; exit 1; }
 
       - name: Supporting files are reachable
         run: |
